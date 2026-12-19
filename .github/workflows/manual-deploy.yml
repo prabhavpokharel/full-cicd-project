@@ -3,6 +3,19 @@ name: Manual Deployment
 
 on:
   workflow_dispatch:
+    inputs:
+      deploy_type:
+        description: 'Type of deployment'
+        required: true
+        type: choice
+        options:
+          - release
+          - build
+
+      artifact_version:
+        description: 'Artifact version (e.g., v1.2.3)'
+        required: true
+        type: string
 
 jobs:
   deploy:
@@ -13,8 +26,14 @@ jobs:
       - name: Display deployment message
         run: echo "Hello! This workflow was triggered manually."
 
+      - name: Display deployment inputs
+        run: |
+          echo "Deployment type: ${{ inputs.deploy_type }}"
+          echo "Artifact version: ${{ inputs.artifact_version }}"
+
       - name: Display repository information
         run: |
           echo "Repository: ${{ github.repository }}"
           echo "Branch: ${{ github.ref_name }}"
           echo "Triggered by: ${{ github.actor }}"
+
