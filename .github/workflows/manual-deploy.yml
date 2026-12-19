@@ -1,0 +1,20 @@
+
+name: Manual Deployment
+
+on:
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    name: Demonstration Deployment
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Display deployment message
+        run: echo "Hello! This workflow was triggered manually."
+
+      - name: Display repository information
+        run: |
+          echo "Repository: ${{ github.repository }}"
+          echo "Branch: ${{ github.ref_name }}"
+          echo "Triggered by: ${{ github.actor }}"
